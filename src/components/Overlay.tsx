@@ -20,7 +20,13 @@ import {
     MessageSquare,
 } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
-import { TeamMember, teamMembers, getWhatsAppUrl } from "@/data/teamMembers";
+import {
+    TeamMember,
+    teamMembers,
+    OFFICE_PHONE_DISPLAY,
+    OFFICE_PHONE_HREF,
+    getOfficeWhatsAppUrl,
+} from "@/data/teamMembers";
 
 // Member Card Component (Cinematic Default View)
 function MemberCard({
@@ -84,7 +90,7 @@ function MemberCard({
                     {member.summary}
                 </p>
 
-                {/* View Profile & Direct WhatsApp Action Row */}
+                {/* View Profile & Direct Office WhatsApp Action Row */}
                 <div className="mt-2.5 sm:mt-3 relative z-20 flex items-center justify-between gap-3 flex-wrap">
                     <button
                         type="button"
@@ -102,11 +108,11 @@ function MemberCard({
                     </button>
 
                     <a
-                        href={getWhatsAppUrl(member.phone, member.name)}
+                        href={getOfficeWhatsAppUrl(undefined, member.name)}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        aria-label={`Chat with ${member.name} on WhatsApp`}
+                        aria-label={`Contact BCUBE office on WhatsApp regarding ${member.name}`}
                         className="relative z-30 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/35 hover:border-[#25D366]/70 text-[11px] font-semibold text-[#25D366] transition-all pointer-events-auto"
                     >
                         <WhatsAppIcon className="w-3.5 h-3.5" />
@@ -140,14 +146,6 @@ function ProfileModal({
             document.body.style.overflow = "unset";
         };
     }, [onClose]);
-
-    const phoneDisplay = Array.isArray(member.phone)
-        ? member.phone.join(", ")
-        : member.phone;
-
-    const primaryPhoneHref = Array.isArray(member.phone)
-        ? member.phone[0]
-        : member.phone;
 
     return (
         <motion.div
@@ -335,13 +333,13 @@ function ProfileModal({
                             Contact Details
                         </h4>
                         <a
-                            href={getWhatsAppUrl(member.phone, member.name)}
+                            href={getOfficeWhatsAppUrl(undefined, member.name)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#22c35e] text-black text-xs font-bold transition-colors shadow-lg"
                         >
                             <WhatsAppIcon className="w-4 h-4" />
-                            <span>Message on WhatsApp</span>
+                            <span>Message Office on WhatsApp</span>
                         </a>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-neutral-300">
@@ -353,11 +351,11 @@ function ProfileModal({
                             <span className="truncate">{member.email}</span>
                         </a>
                         <a
-                            href={`tel:${primaryPhoneHref.replace(/\s+/g, "")}`}
+                            href={OFFICE_PHONE_HREF}
                             className="flex items-center gap-2 hover:text-white transition-colors"
                         >
                             <Phone className="w-4 h-4 text-neutral-400 shrink-0" />
-                            <span>{phoneDisplay}</span>
+                            <span>Office: {OFFICE_PHONE_DISPLAY}</span>
                         </a>
                         {(member.location || member.office) && (
                             <div className="flex items-center gap-2 sm:col-span-2">

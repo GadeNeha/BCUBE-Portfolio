@@ -1,10 +1,13 @@
+export const OFFICE_PHONE_DISPLAY = "+91 93474 85159";
+export const OFFICE_PHONE_HREF = "tel:+919347485159";
+export const OFFICE_WHATSAPP_DIGITS = "919347485159";
+
 export interface TeamMember {
     id: string;
     name: string;
     role: string;
     department?: string;
     email: string;
-    phone: string | string[];
     location?: string;
     office?: string;
     education: string[];
@@ -19,7 +22,6 @@ export interface TeamMember {
     image: string;
     accentHex: string;
     accentGlow: string;
-    isFounder?: boolean;
 }
 
 export const teamMembers: TeamMember[] = [
@@ -29,7 +31,6 @@ export const teamMembers: TeamMember[] = [
         role: "Founder",
         department: "Not specified",
         email: "srd250997@gmail.com",
-        phone: "9347485159",
         office: "Malkajgiri",
         education: [
             "Diploma in Civil Engineering — 2016",
@@ -41,13 +42,12 @@ export const teamMembers: TeamMember[] = [
         ],
         responsibilities: ["Project execution"],
         vision: "Build a family and Grow together.",
-        communication: "Mobile, Email and Meetings",
+        communication: "Office Phone, Email, WhatsApp and Meetings",
         summary:
             "Civil engineering professional with 9 years of project experience, progressing from project supervision to project management. Focused on project execution, team building and delivering construction projects successfully.",
         image: "/team/b-sairam.webp",
         accentHex: "#FF9A3D",
         accentGlow: "hover:border-[#FF9A3D]/40 hover:shadow-[0_0_30px_rgba(255,154,61,0.15)]",
-        isFounder: true,
     },
     {
         id: "pardhu",
@@ -55,7 +55,6 @@ export const teamMembers: TeamMember[] = [
         role: "Company Commercial Manager",
         department: "Commercial Team",
         email: "pardhuyadav73@gmail.com",
-        phone: ["+91 7075854574", "+44 7824046466"],
         location: "Newcastle upon Tyne, UK — Ready to Relocate",
         education: [
             "MSc Construction Project Management with Advanced Practice & BIM — Northumbria University",
@@ -89,20 +88,18 @@ export const teamMembers: TeamMember[] = [
             "Supported Waste-to-Energy power plant construction with Ramky Group.",
             "Strong experience in technical documentation, quality records, Risk Assessments and Method Statements, and subcontractor coordination.",
         ],
-        communication: "Mobile, Email, WhatsApp",
+        communication: "Office Phone, Email, WhatsApp",
         summary:
             "Construction professional with UK infrastructure experience spanning site engineering, project management and commercial coordination. Experienced in quality, RAMS, subcontractor coordination and delivering complex infrastructure projects.",
         image: "/team/pardhu-yadav-bandi.webp",
         accentHex: "#5EA7FF",
         accentGlow: "hover:border-[#5EA7FF]/40 hover:shadow-[0_0_30px_rgba(94,167,255,0.15)]",
-        isFounder: false,
     },
     {
         id: "sravan",
         name: "Bulusu Sai Sravan Kumar",
         role: "Co-Founder",
         email: "sravan7kumar26@gmail.com",
-        phone: "9391564445",
         office: "Malkajgiri, Hyderabad",
         education: [
             "M.E. in Transportation Engineering — BITS Pilani, Hyderabad Campus (2020–2022)",
@@ -115,12 +112,12 @@ export const teamMembers: TeamMember[] = [
         achievements: [
             "International experience in UK, Middle East and African road/highway infrastructure projects.",
         ],
+        communication: "Office Phone, Email, WhatsApp",
         summary:
             "Transportation engineering professional with international experience across UK, Middle Eastern and African infrastructure projects. Specializes in highways, roads and infrastructure engineering across diverse regional standards.",
         image: "/team/bulusu-sai-sravan-kumar.webp",
         accentHex: "#5EA7FF",
         accentGlow: "hover:border-[#5EA7FF]/40 hover:shadow-[0_0_30px_rgba(94,167,255,0.15)]",
-        isFounder: true,
     },
     {
         id: "vishnu",
@@ -128,7 +125,6 @@ export const teamMembers: TeamMember[] = [
         role: "Co-Founder",
         department: "Commercial Team",
         email: "gadevishnu20@gmail.com",
-        phone: "+919177547574",
         location: "Hyderabad",
         education: [
             "Post Graduate Diploma in Construction Project Management",
@@ -158,24 +154,20 @@ export const teamMembers: TeamMember[] = [
         achievements: [
             "Strong experience in technical documentation, quality records, Risk Assessments and Method Statements, and subcontractor coordination.",
         ],
-        communication: "Mobile, Email, WhatsApp",
+        communication: "Office Phone, Email, WhatsApp",
         summary:
             "Construction and commercial professional with experience across PwC, EY, and PMC planning & QS environments. Focused on commercial coordination, cost analysis, quality, constructability and multidisciplinary project delivery.",
         image: "/team/vishnuvardhan-gade.webp",
         accentHex: "#FF9A3D",
         accentGlow: "hover:border-[#FF9A3D]/40 hover:shadow-[0_0_30px_rgba(255,154,61,0.15)]",
-        isFounder: true,
     },
 ];
 
-export function getWhatsAppUrl(phone: string | string[], memberName?: string): string {
-    const raw = Array.isArray(phone) ? phone[0] : phone;
-    let digits = raw.replace(/\D/g, "");
-    if (digits.length === 10) {
-        digits = `91${digits}`;
-    }
-    const text = memberName
-        ? `Hello ${memberName}, I would like to connect regarding a BCUBE residential project.`
-        : "Hello, I would like to connect regarding a BCUBE residential project.";
-    return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+export function getOfficeWhatsAppUrl(customMessage?: string, memberName?: string): string {
+    const text =
+        customMessage?.trim() ||
+        (memberName
+            ? `Hello Team BCUBE, I would like to book a free consultation and connect with ${memberName}.`
+            : "Hello Team BCUBE, I would like to book a free consultation for home/commercial interiors.");
+    return `https://wa.me/${OFFICE_WHATSAPP_DIGITS}?text=${encodeURIComponent(text)}`;
 }
