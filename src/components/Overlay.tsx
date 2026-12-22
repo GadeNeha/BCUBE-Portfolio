@@ -19,177 +19,8 @@ import {
     ShieldCheck,
     MessageSquare,
 } from "lucide-react";
-
-// TypeScript Interface for Team Data
-export interface TeamMember {
-    id: string;
-    name: string;
-    role: string;
-    department?: string;
-    email: string;
-    phone: string | string[];
-    location?: string;
-    office?: string;
-    education: string[];
-    experience: string[];
-    responsibilities?: string[];
-    teamsManaged?: string[];
-    decisionMaking?: string[];
-    vision?: string;
-    achievements?: string[];
-    communication?: string | string[];
-    summary: string;
-    image: string;
-    accentHex: string;
-    accentGlow: string;
-}
-
-// Single Source of Truth Team Array with Stable Unique IDs and Brand Accents
-const teamMembers: TeamMember[] = [
-    {
-        id: "sairam",
-        name: "B. Sairam",
-        role: "Founder",
-        department: "Not specified",
-        email: "srd250997@gmail.com",
-        phone: "9347485159",
-        office: "Malkajgiri",
-        education: [
-            "Diploma in Civil Engineering — 2016",
-            "Bachelors in Civil Engineering — 2019",
-        ],
-        experience: [
-            "Project Supervisor — 4 years",
-            "Project Manager — 5 years — Kapaja Modular",
-        ],
-        responsibilities: ["Project execution"],
-        vision: "Build a family and Grow together.",
-        communication: "Mobile, Email and Meetings",
-        summary:
-            "Civil engineering professional with 9 years of project experience, progressing from project supervision to project management. Focused on project execution, team building and delivering construction projects successfully.",
-        image: "/team/b-sairam.webp",
-        accentHex: "#FF9A3D", // Orange accent
-        accentGlow: "hover:border-[#FF9A3D]/40 hover:shadow-[0_0_30px_rgba(255,154,61,0.15)]",
-    },
-    {
-        id: "pardhu",
-        name: "Pardhu Yadav Bandi",
-        role: "Company Commercial Manager",
-        department: "Commercial Team",
-        email: "pardhuyadav73@gmail.com",
-        phone: ["+91 7075854574", "+44 7824046466"],
-        location: "Newcastle upon Tyne, UK — Ready to Relocate",
-        education: [
-            "MSc Construction Project Management with Advanced Practice & BIM — Northumbria University",
-            "B.Tech Civil Engineering",
-            "Diploma in Civil Engineering",
-        ],
-        experience: [
-            "Site Engineer — BAM Crossaig Substation Works, UK (May 2024 – Present)",
-            "Construction Project Management Intern — Galliford Try (Boho X), UK (2022–2023)",
-            "Junior Site Engineer — Ramky Group, India (2018–2019)",
-        ],
-        responsibilities: [
-            "Supporting RAMS implementation and site audits.",
-            "Performing quality audits and supporting continuous improvement.",
-        ],
-        teamsManaged: [
-            "Commercial team",
-            "Cost management and cost analysis",
-            "Subcontractor coordination",
-            "Multidisciplinary team coordination",
-        ],
-        decisionMaking: [
-            "Quality audits",
-            "Constructability and drawing/specification review",
-            "Subcontractor coordination",
-            "Supporting technical queries",
-        ],
-        vision: "Build Beyond Beautiful",
-        achievements: [
-            "Experience delivering civil engineering works on major UK infrastructure projects in live operational environments.",
-            "Supported Waste-to-Energy power plant construction with Ramky Group.",
-            "Strong experience in technical documentation, quality records, Risk Assessments and Method Statements, and subcontractor coordination.",
-        ],
-        communication: "Mobile, Email, WhatsApp",
-        summary:
-            "Construction professional with UK infrastructure experience spanning site engineering, project management and commercial coordination. Experienced in quality, RAMS, subcontractor coordination and delivering complex infrastructure projects.",
-        image: "/team/pardhu-yadav-bandi.webp",
-        accentHex: "#5EA7FF", // Blue accent
-        accentGlow: "hover:border-[#5EA7FF]/40 hover:shadow-[0_0_30px_rgba(94,167,255,0.15)]",
-    },
-    {
-        id: "sravan",
-        name: "Bulusu Sai Sravan Kumar",
-        role: "Co-Founder",
-        email: "sravan7kumar26@gmail.com",
-        phone: "9391564445",
-        office: "Malkajgiri, Hyderabad",
-        education: [
-            "M.E. in Transportation Engineering — BITS Pilani, Hyderabad Campus (2020–2022)",
-            "B.Tech in Civil Engineering — Malla Reddy Engineering College (MREC(A))",
-        ],
-        experience: [
-            "Engineer — Arcadis (2022–2025) — Worked on highway and infrastructure projects across the UK region according to DMRB standards.",
-            "Engineer — Dar-al-Handasah (2025–Present) — Working on Road & Highway projects across Middle East and African regions.",
-        ],
-        achievements: [
-            "International experience in UK, Middle East and African road/highway infrastructure projects.",
-        ],
-        summary:
-            "Transportation engineering professional with international experience across UK, Middle Eastern and African infrastructure projects. Specializes in highways, roads and infrastructure engineering across diverse regional standards.",
-        image: "/team/bulusu-sai-sravan-kumar.webp",
-        accentHex: "#5EA7FF", // Blue accent
-        accentGlow: "hover:border-[#5EA7FF]/40 hover:shadow-[0_0_30px_rgba(94,167,255,0.15)]",
-    },
-    {
-        id: "vishnu",
-        name: "Vishnuvardhan Gade",
-        role: "Co-Founder",
-        department: "Commercial Team",
-        email: "gadevishnu20@@gmail.com", // Typo preserved exactly as specified
-        phone: "+919177547574",
-        location: "Hyderabad",
-        education: [
-            "Post Graduate Diploma in Construction Project Management",
-            "B.Tech Civil Engineering",
-            "Diploma in Civil Engineering",
-        ],
-        experience: [
-            "Senior Associate — PwC (April 2026 – Present)",
-            "Consultant — EY",
-            "Junior Site Engineer — Ramky Group, India (2018–2019)",
-        ],
-        responsibilities: [
-            "Supporting RAMS implementation and site audits.",
-            "Performing quality audits and supporting continuous improvement.",
-        ],
-        teamsManaged: [
-            "Commercial team",
-            "Cost management and cost analysis",
-            "Subcontractor coordination",
-            "Multidisciplinary team coordination",
-        ],
-        decisionMaking: [
-            "Quality audits",
-            "Constructability and drawing/specification review",
-            "Subcontractor coordination",
-            "Supporting technical queries",
-        ],
-        vision: "Build Beyond Beautiful",
-        achievements: [
-            "Experience delivering civil engineering works in live operational environments.",
-            "Supported Waste-to-Energy power plant construction with Ramky Group.",
-            "Strong experience in technical documentation, quality records, Risk Assessments and Method Statements, and subcontractor coordination.",
-        ],
-        communication: "Mobile, Email, WhatsApp",
-        summary:
-            "Construction and commercial professional with experience across engineering, consulting and project environments. Focused on commercial coordination, quality, constructability and multidisciplinary project delivery.",
-        image: "/team/vishnuvardhan-gade.webp",
-        accentHex: "#FF9A3D", // Orange accent
-        accentGlow: "hover:border-[#FF9A3D]/40 hover:shadow-[0_0_30px_rgba(255,154,61,0.15)]",
-    },
-];
+import WhatsAppIcon from "./WhatsAppIcon";
+import { TeamMember, teamMembers, getWhatsAppUrl } from "@/data/teamMembers";
 
 // Member Card Component (Cinematic Default View)
 function MemberCard({
@@ -203,16 +34,10 @@ function MemberCard({
 }) {
     const [imgSrc, setImgSrc] = useState(member.image);
 
-    // Format role display with department if present
     const roleText =
         member.department && member.department !== "Not specified"
             ? `${member.role.toUpperCase()} · ${member.department.toUpperCase()}`
             : member.role.toUpperCase();
-
-    const handleCardClick = () => {
-        console.log("Opening profile:", member.id, member.name);
-        onViewProfile();
-    };
 
     return (
         <motion.div
@@ -223,7 +48,7 @@ function MemberCard({
                 delay: index * 0.1,
                 ease: [0.21, 0.47, 0.32, 0.98],
             }}
-            onClick={handleCardClick}
+            onClick={onViewProfile}
             className={`group relative p-4 sm:p-5 rounded-2xl bg-black/40 md:bg-black/45 backdrop-blur-xl border border-white/10 shadow-xl transition-all duration-500 hover:border-white/25 ${member.accentGlow} overflow-hidden flex items-center gap-4 sm:gap-5 md:gap-6 cursor-pointer pointer-events-auto z-20`}
         >
             {/* Subtle gradient glow on hover */}
@@ -259,13 +84,13 @@ function MemberCard({
                     {member.summary}
                 </p>
 
-                {/* View Profile Action Button */}
-                <div className="mt-2.5 sm:mt-3 relative z-20">
+                {/* View Profile & Direct WhatsApp Action Row */}
+                <div className="mt-2.5 sm:mt-3 relative z-20 flex items-center justify-between gap-3 flex-wrap">
                     <button
                         type="button"
                         onClick={(e) => {
                             e.stopPropagation();
-                            handleCardClick();
+                            onViewProfile();
                         }}
                         className="relative z-30 inline-flex items-center gap-1.5 text-xs font-semibold text-white/90 hover:text-white transition-colors group/btn cursor-pointer pointer-events-auto"
                     >
@@ -275,6 +100,18 @@ function MemberCard({
                             style={{ color: member.accentHex }}
                         />
                     </button>
+
+                    <a
+                        href={getWhatsAppUrl(member.phone, member.name)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`Chat with ${member.name} on WhatsApp`}
+                        className="relative z-30 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/35 hover:border-[#25D366]/70 text-[11px] font-semibold text-[#25D366] transition-all pointer-events-auto"
+                    >
+                        <WhatsAppIcon className="w-3.5 h-3.5" />
+                        <span>WhatsApp</span>
+                    </a>
                 </div>
             </div>
         </motion.div>
@@ -291,7 +128,6 @@ function ProfileModal({
 }) {
     const [imgSrc, setImgSrc] = useState(member.image);
 
-    // ESC key listener & body scroll lock
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === "Escape") onClose();
@@ -307,6 +143,10 @@ function ProfileModal({
 
     const phoneDisplay = Array.isArray(member.phone)
         ? member.phone.join(", ")
+        : member.phone;
+
+    const primaryPhoneHref = Array.isArray(member.phone)
+        ? member.phone[0]
         : member.phone;
 
     return (
@@ -420,7 +260,7 @@ function ProfileModal({
                     <div className="space-y-2">
                         <h4 className="text-xs font-bold tracking-widest text-neutral-400 uppercase flex items-center gap-2">
                             <ShieldCheck className="w-4 h-4 text-white" />
-                            Responsibilities & Teams Managed
+                            Responsibilities &amp; Teams Managed
                         </h4>
                         <ul className="space-y-1.5 text-sm text-neutral-300 pl-2">
                             {member.responsibilities?.map((item, idx) => (
@@ -490,18 +330,35 @@ function ProfileModal({
 
                 {/* Contact */}
                 <div className="space-y-3 pt-4 border-t border-white/10">
-                    <h4 className="text-xs font-bold tracking-widest text-neutral-400 uppercase">
-                        Contact Details
-                    </h4>
+                    <div className="flex items-center justify-between gap-4 flex-wrap">
+                        <h4 className="text-xs font-bold tracking-widest text-neutral-400 uppercase">
+                            Contact Details
+                        </h4>
+                        <a
+                            href={getWhatsAppUrl(member.phone, member.name)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#22c35e] text-black text-xs font-bold transition-colors shadow-lg"
+                        >
+                            <WhatsAppIcon className="w-4 h-4" />
+                            <span>Message on WhatsApp</span>
+                        </a>
+                    </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-neutral-300">
-                        <div className="flex items-center gap-2">
+                        <a
+                            href={`mailto:${member.email}`}
+                            className="flex items-center gap-2 hover:text-white transition-colors"
+                        >
                             <Mail className="w-4 h-4 text-neutral-400 shrink-0" />
                             <span className="truncate">{member.email}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
+                        </a>
+                        <a
+                            href={`tel:${primaryPhoneHref.replace(/\s+/g, "")}`}
+                            className="flex items-center gap-2 hover:text-white transition-colors"
+                        >
                             <Phone className="w-4 h-4 text-neutral-400 shrink-0" />
                             <span>{phoneDisplay}</span>
-                        </div>
+                        </a>
                         {(member.location || member.office) && (
                             <div className="flex items-center gap-2 sm:col-span-2">
                                 <MapPin className="w-4 h-4 text-neutral-400 shrink-0" />
@@ -554,7 +411,6 @@ export default function Overlay() {
     );
     const s2PointerEvents = useTransform(s2Opacity, (v) => (v > 0.1 ? "auto" : "none"));
 
-    // Subtle parallax positioning centered comfortably in viewport
     const s2Y = useTransform(
         scrollYProgress,
         [0.28, 0.58],
@@ -564,15 +420,15 @@ export default function Overlay() {
     /* ================= SECTION 3: VALUE (60% - 90%) ================= */
     const s3Opacity = useTransform(
         scrollYProgress,
-        [0.60, 0.68, 0.82, 0.90],
+        [0.60, 0.67, 0.83, 0.91],
         [0, 1, 1, 0]
     );
     const s3PointerEvents = useTransform(s3Opacity, (v) => (v > 0.1 ? "auto" : "none"));
 
     const s3Y = useTransform(
         scrollYProgress,
-        [0.60, 0.90],
-        ["15vh", "-35vh"]
+        [0.60, 0.91],
+        ["6vh", "-8vh"]
     );
 
     const values = [
@@ -580,21 +436,25 @@ export default function Overlay() {
             icon: <ShieldCheck className="w-6 h-6" />,
             title: "Structural Integrity",
             desc: "Engineered RCC foundations and framing built to last generations.",
+            accentHex: "#5EA7FF",
         },
         {
             icon: <Activity className="w-6 h-6" />,
             title: "Precision Execution",
             desc: "Disciplined site supervision from excavation through final handover.",
+            accentHex: "#FF9A3D",
         },
         {
             icon: <Box className="w-6 h-6" />,
             title: "Design Excellence",
             desc: "Thoughtful residential spaces balancing form, daylight, and durability.",
+            accentHex: "#5EA7FF",
         },
         {
             icon: <Zap className="w-6 h-6" />,
             title: "Turnkey Home Systems",
             desc: "Integrated plumbing, electrical, waterproofing, and household utilities.",
+            accentHex: "#FF9A3D",
         },
     ];
 
@@ -612,7 +472,7 @@ export default function Overlay() {
                 >
                     <motion.div
                         style={{ y: s1BackgroundY }}
-                        className="absolute whitespace-nowrap opacity-[0.07] font-black text-[clamp(3rem,8vw,8rem)] tracking-tighter text-white select-none mix-blend-overlay pointer-events-none"
+                        className="absolute whitespace-nowrap opacity-[0.04] font-black text-[clamp(3rem,8vw,8rem)] tracking-tighter text-white select-none pointer-events-none"
                     >
                         BUILD BEYOND BEAUTIFUL
                     </motion.div>
@@ -656,34 +516,41 @@ export default function Overlay() {
                 {/* ================= SECTION 3: VALUE ================= */}
                 <motion.div
                     style={{ opacity: s3Opacity, y: s3Y, pointerEvents: s3PointerEvents }}
-                    className="absolute w-full max-w-6xl px-6 flex flex-col items-center gap-16 z-20"
+                    className="absolute w-full max-w-[1240px] px-6 flex flex-col items-center gap-7 md:gap-10 z-20"
                 >
-                    <div className="text-center flex flex-col gap-4 pointer-events-none">
-                        <span className="text-sm font-semibold tracking-widest text-neutral-400 uppercase">
+                    <div className="relative px-6 py-3 sm:px-9 sm:py-3.5 rounded-2xl bg-black/65 backdrop-blur-xl border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.65)] text-center flex flex-col gap-1.5 pointer-events-none">
+                        <span className="text-xs sm:text-sm font-semibold tracking-widest text-[#5EA7FF] uppercase">
                             Our Differentiator
                         </span>
-                        <h2 className="text-5xl md:text-7xl font-bold tracking-tight text-white">
-                            What We Deliver
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold tracking-tight text-white leading-tight">
+                            What We{" "}
+                            <span className="text-[#FF9A3D] italic font-normal">
+                                Deliver
+                            </span>
                         </h2>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full pointer-events-auto">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-6 w-full pointer-events-auto">
                         {values.map((val, i) => (
                             <motion.div
                                 key={val.title}
-                                initial={{ opacity: 0, y: 30 }}
+                                initial={{ opacity: 0, y: 24 }}
                                 whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.8, delay: i * 0.15 }}
-                                className="p-8 rounded-3xl bg-black/40 backdrop-blur-xl border border-white/10 text-center flex flex-col gap-6 hover:border-white/20 transition-all duration-300"
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.6, delay: i * 0.1 }}
+                                className="p-5 sm:p-6 md:p-7 rounded-2xl md:rounded-3xl bg-neutral-950/75 backdrop-blur-2xl border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.65)] text-center flex flex-col items-center gap-4 sm:gap-5 hover:border-white/30 hover:bg-neutral-950/85 transition-all duration-300"
                             >
-                                <div className="p-4 bg-white/5 rounded-2xl border border-white/10 text-white mx-auto">
+                                <div
+                                    className="p-3.5 bg-white/5 rounded-2xl border border-white/15 mx-auto"
+                                    style={{ color: val.accentHex }}
+                                >
                                     {val.icon}
                                 </div>
-                                <div>
-                                    <h3 className="text-xl font-semibold text-white">
+                                <div className="space-y-2">
+                                    <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
                                         {val.title}
                                     </h3>
-                                    <p className="text-sm text-neutral-400 mt-2">
+                                    <p className="text-xs sm:text-sm text-neutral-200/90 leading-relaxed">
                                         {val.desc}
                                     </p>
                                 </div>

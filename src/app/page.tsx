@@ -1,6 +1,7 @@
 import ScrollyCanvas from "@/components/ScrollyCanvas";
 import Overlay from "@/components/Overlay";
 import Projects from "@/components/Projects";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { getProjectsWithPhotos } from "@/lib/projectGallery";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +19,9 @@ export default function Home() {
 
       {/* The Infrastructure Projects & Site Gallery Section */}
       <Projects projects={projects} />
+
+      {/* Floating WhatsApp Founders Contact Widget */}
+      <WhatsAppButton />
     </main>
   );
 }
